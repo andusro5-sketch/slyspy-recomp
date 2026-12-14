@@ -79,7 +79,7 @@ jobs:
           export LD_LIBRARY_PATH="$(dirname "$sdl")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
           ./linuxdeploy --appimage-extract-and-run --appdir AppDir -e AppDir/usr/bin/slyspy -l "$sdl" \
             -d slyspy.desktop -i slyspy.png --output appimage
-          mv SlySpy*.AppImage "SlySpy-$ver-Linux-x64.AppImage"
+          mv ./*.AppImage "SlySpy-$ver-Linux-x64.AppImage"   # linuxdeploy names it after the desktop entry: Sly_Spy-x86_64
           tar -C AppDir -czf "SlySpy-$ver-Linux-x64.tar.gz" .
           # the unpacked folder must start too (no display here: just check it gets as far as asking for the tape)
           SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./AppDir/AppRun --data /tmp/cr || test $? -eq 2
