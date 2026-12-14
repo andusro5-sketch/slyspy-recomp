@@ -1,0 +1,361 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Sly Spy",
+  "repo": "andusro5-sketch/slyspy-recomp",
+  "inputs": [
+    {
+      "id": "side_a",
+      "label": "Side A of your Sly Spy cassette (C64, Ocean, 1990) as a .tap file",
+      "help": "A tape image of the original cassette (its title screen reads \"Secret Agent\"). Either side can be picked first; the game works out which is which.",
+      "role": "game",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "tap"
+          ]
+        }
+      ],
+      "dumps": [
+        {
+          "name": "Sly Spy Secret Agent (1990)(Ocean)(Side A).tap",
+          "size": 1887944,
+          "crc32": "9de37b4f"
+        },
+        {
+          "name": "Sly Spy Secret Agent (1990)(Ocean)(Side A)[a].tap",
+          "size": 1888074,
+          "crc32": "07761a41"
+        }
+      ]
+    },
+    {
+      "id": "side_b",
+      "label": "Side B of the same cassette as a .tap file",
+      "help": "Levels 3 to 6 and the ending are on side B.",
+      "role": "disc",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "tap"
+          ]
+        }
+      ],
+      "dumps": [
+        {
+          "name": "Sly Spy Secret Agent (1990)(Ocean)(Side B).tap",
+          "size": 2168148,
+          "crc32": "4c438034"
+        },
+        {
+          "name": "Sly Spy Secret Agent (1990)(Ocean)(Side B)[a].tap",
+          "size": 2168102,
+          "crc32": "c738f8ed"
+        }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": [
+      "SlySpy.exe",
+      "SlySpy-x86_64.AppImage",
+      "AppRun"
+    ],
+    "args": [
+      "--prepare",
+      "--data",
+      "{data}",
+      "{input:side_a}",
+      "{input:side_b}"
+    ],
+    "label": "Reading your cassette",
+    "done": [
+      "{data}/slyspy_tape.bin"
+    ],
+    "keeps_copy": false
+  },
+  "start": {
+    "program": [
+      "SlySpy.exe",
+      "SlySpy-x86_64.AppImage",
+      "AppRun"
+    ],
+    "args": [
+      "--data",
+      "{data}",
+      "{input:side_a}",
+      "{input:side_b}"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "2": "Sly Spy couldn't read the cassette. Pick both sides of the tape (.tap files) again on the game's page."
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/slyspy.ini"
+        }
+      ]
+    }
+  ],
+  "folders": {
+    "data": [
+      {
+        "path": "{data}"
+      }
+    ]
+  },
+  "mods": {},
+  "saves": [],
+  "actions": [
+    {
+      "id": "open_data",
+      "label": "Open the settings and saves folder",
+      "open": "data"
+    }
+  ],
+  "groups": [
+    {
+      "id": "Display"
+    },
+    {
+      "id": "Sound"
+    },
+    {
+      "id": "Controls"
+    },
+    {
+      "id": "Advanced",
+      "advanced": true
+    }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen",
+      "group": "Display",
+      "defaults": {
+        "window/fullscreen": "0"
+      },
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "window/fullscreen": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "window/fullscreen": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crt",
+      "label": "CRT filter",
+      "group": "Display",
+      "defaults": {
+        "window/crt": "0"
+      },
+      "help": "Scanlines and a soft glow, like a TV of the time.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "window/crt": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "window/crt": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "integer_scale",
+      "label": "Integer scaling",
+      "group": "Display",
+      "defaults": {
+        "window/integer_scale": "0"
+      },
+      "help": "Only whole-number scaling: the sharpest pixels, with black edges.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "window/integer_scale": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "window/integer_scale": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "label": "Window size",
+      "group": "Display",
+      "defaults": {
+        "window/scale": "3"
+      },
+      "slider": {
+        "key": "window/scale",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "format": "%gx"
+      }
+    },
+    {
+      "id": "sid_model",
+      "label": "SID chip",
+      "group": "Sound",
+      "help": "6581 is the original C64's chip, the one the music was written for. F10 switches while playing.",
+      "defaults": {
+        "sound/sid_model": "6581"
+      },
+      "choices": [
+        {
+          "label": "6581 (original C64)",
+          "set": {
+            "sound/sid_model": "6581"
+          }
+        },
+        {
+          "label": "8580 (C64C)",
+          "set": {
+            "sound/sid_model": "8580"
+          }
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "group": "Sound",
+      "defaults": {
+        "sound/volume": "100"
+      },
+      "slider": {
+        "key": "sound/volume",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%g%%"
+      }
+    },
+    {
+      "id": "keyboard",
+      "label": "Keyboard",
+      "group": "Controls",
+      "bindings": {
+        "separator": ",",
+        "max": 3,
+        "actions": [
+          {
+            "label": "Left",
+            "key": "keyboard/left"
+          },
+          {
+            "label": "Right",
+            "key": "keyboard/right"
+          },
+          {
+            "label": "Up",
+            "key": "keyboard/up"
+          },
+          {
+            "label": "Down (crouch)",
+            "key": "keyboard/down"
+          },
+          {
+            "label": "Jump",
+            "key": "keyboard/jump"
+          },
+          {
+            "label": "Fire",
+            "key": "keyboard/fire"
+          },
+          {
+            "label": "Pause menu",
+            "key": "keyboard/menu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "controller",
+      "label": "Controller",
+      "group": "Controls",
+      "bindings": {
+        "separator": ",",
+        "max": 3,
+        "actions": [
+          {
+            "label": "Left",
+            "key": "controller/left",
+            "pad": true
+          },
+          {
+            "label": "Right",
+            "key": "controller/right",
+            "pad": true
+          },
+          {
+            "label": "Up",
+            "key": "controller/up",
+            "pad": true
+          },
+          {
+            "label": "Down (crouch)",
+            "key": "controller/down",
+            "pad": true
+          },
+          {
+            "label": "Jump",
+            "key": "controller/jump",
+            "pad": true
+          },
+          {
+            "label": "Fire",
+            "key": "controller/fire",
+            "pad": true
+          },
+          {
+            "label": "Pause menu",
+            "key": "controller/menu",
+            "pad": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "stick_deadzone",
+      "label": "Stick dead zone",
+      "group": "Advanced",
+      "advanced": true,
+      "defaults": {
+        "controller/stick_deadzone": "8000"
+      },
+      "slider": {
+        "key": "controller/stick_deadzone",
+        "min": 0,
+        "max": 32767,
+        "step": 500
+      }
+    }
+  ]
+}
