@@ -1,0 +1,28 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Sly Spy",
+  "system": "Commodore 64",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "Linux",
+    "Steam Deck"
+  ],
+  "approach": "Cycle-exact C64 runtime with native loading hooks; static recompilation tooling not yet configured for Sly Spy.",
+  "original": {
+    "revision": "Ocean 1990 two-sided cassette"
+  },
+  "maintainers": [
+    {
+      "name": "andusro5-sketch",
+      "link": "https://github.com/andusro5-sketch"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "in": "repo"
+    }
+  ],
+  "notes": "Early public build. Requires both sides of the original cassette as .tap files (title screen: Secret Agent). Title, agent code, briefing, skydive and first street level tested; later levels have not been tested end to end. Supported tape checksums are listed in the repository README."
+}
